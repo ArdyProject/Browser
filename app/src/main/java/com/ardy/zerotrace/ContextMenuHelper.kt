@@ -327,15 +327,15 @@ object ContextMenuHelper {
     private fun decodeJsString(raw: String?): String {
         if (raw.isNullOrBlank() || raw == "null") return ""
         var text = raw.trim()
-        if (text.startsWith(""") && text.endsWith(""") && text.length >= 2) {
+        if (text.startsWith("\"") && text.endsWith("\"") && text.length >= 2) {
             text = text.substring(1, text.length - 1)
         }
         return text
-            .replace("\n", " ")
-            .replace("\t", " ")
-            .replace("\"", """)
-            .replace("\\", "\")
-            .replace(Regex("\s+"), " ")
+            .replace("\\n", " ")
+            .replace("\\t", " ")
+            .replace("\\\"", "\"")
+            .replace("\\\\", "\\")
+            .replace(Regex("\\s+"), " ")
             .trim()
     }
 
