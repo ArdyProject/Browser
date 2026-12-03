@@ -350,6 +350,28 @@ class MainActivity : AppCompatActivity() {
         webView.setDownloadListener { url, userAgent, contentDisposition, mimeType, _ ->
             startFileDownload(url, userAgent, contentDisposition, mimeType)
         }
+
+        ContextMenuHelper.attach(
+            webView,
+            ContextMenuHelper.Callbacks(
+                onOpenUrl = { targetUrl ->
+                    if (targetUrl.startsWith("data:") || targetUrl.startsWith("blob:")) {
+                        hideHomeScreen()
+                        binding.webView.loadUrl(targetUrl)
+                    } else {
+                        loadInputOrUrl(targetUrl)
+                    }
+                },
+                onDownloadUrl = { downloadUrl, mimeType ->
+                    startFileDownload(
+                        url = downloadUrl,
+                        userAgent = binding.webView.settings.userAgentString,
+                        contentDisposition = null,
+                        mimeType = mimeType
+                    )
+                }
+            )
+        )
     }
 
     private fun startFileDownload(
@@ -679,7 +701,7 @@ class MainActivity : AppCompatActivity() {
         sheetBinding.rowAboutDev.setOnClickListener {
             dialog.dismiss()
             MaterialAlertDialogBuilder(this)
-                .setTitle("ZeroTrace Browser v1.0")
+                .setTitle("ZeroTrace Browser v1.1")
                 .setMessage(
                     "Browser Android ringan berbasis mode anonim penuh. Seluruh riwayat, cookie, dan cache otomatis dimusnahkan setiap kali keluar aplikasi atau menekan tombol Sapu Bersih.\n\n" +
                     "Developer:\nARDY LASRO GANDA SIHOMBING"
